@@ -1,9 +1,9 @@
 # FoundIt — Everyday Belongings Recovery
 
-**Student Name:** Moeez Ur Rehman  
-**Roll No:** L1F24BSCS0990  
-**Course:** Web Technologies (BSCS Semester 5 — Project 1)  
-**Theme:** Smart Recovery System Platform  
+**Student Name:** Moeez Ur Rehman
+**Roll No:** L1F24BSCS0990
+**Course:** Web Technologies (BSCS Semester 5 — Project 1)
+**Theme:** Smart Recovery System Platform
 
 ## Teacher Approval Record
 - **Starting Route:** Route B (Custom Editorial Design)
@@ -57,3 +57,54 @@
 | Gemini | Brainstorming FoundIt retro-editorial color palette (`#263D42`, `#78866D`, `#F0E9D9`, `#C87950`) and typography pairing. | Applied CSS custom properties (`:root`) in `global.css` across all six pages. |
 | Gemini | Debugging relative image paths and responsive CSS Grid / Flexbox breakpoints (`900px` and `600px`). | Fixed image filenames (`tag1.jpg`, `tag2.jpg`, `tag3.jpg`) and added tablet/mobile media queries to every stylesheet. |
 | Gemini | Guidance on DOM form validation structure for `recover.js` and `login.js`. | Implemented `input` and `submit` event listeners to validate fields and display live feedback messages. |
+
+
+## Assignment 3 — React Admin Dashboard
+
+**Framework:** React + Vite (the previous assignment pages remain HTML/CSS).
+
+- Entry: [admin-dashboard.html](admin-dashboard.html) and [src/main.jsx](src/main.jsx)
+- Components: [App](src/App.jsx), [DashboardCharts](src/DashboardCharts.jsx), [UserTable](src/UserTable.jsx), [EditUser](src/EditUser.jsx)
+- CSS: [admin-dashboard.css](admin-dashboard.css), shared dashboard and global CSS.
+- Shared browser data: [data.js](data.js)
+
+### Assignment requirements
+
+1. Six dummy user accounts, summary statistics, and a table rendered with React's map().
+2. Newly registered accounts appear alongside dummy accounts. User data lives in localStorage and is shared with the existing login and registration forms.
+3. A monthly registration bar chart and an account access donut chart are rendered from React state using CSS.
+4. The admin can update account names, email addresses, roles (Admin/Owner), and access (Active/Blocked). Search and role/access filters work with React controlled inputs. The admin cannot demote or block their own account.
+
+### React concepts used
+
+- JSX and reusable functional components.
+- Props to share user data and callbacks.
+- useState for user data, filters, edit form fields and feedback.
+- useEffect for cross-tab storage synchronization and opening the edit dialog.
+- Conditional rendering for access restrictions and empty results.
+- Array map(), filter() and reduce() to generate rows, filter users and calculate statistics.
+
+### Run the project
+
+Open the project folder in VS Code, then run these commands in the terminal (Node.js 20.19+ or 22.12+ is needed for Vite 7):
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL shown in the terminal, then select Login.
+
+- Admin: admin@foundit.test / foundit123
+- Owner: ali@foundit.test / foundit123
+- Blocked account: hamza@foundit.test / foundit123
+
+Try editing an owner, blocking their account, signing out and attempting to sign in as that blocked owner. Register a fictional user through Register and check that the new account appears after signing back in as admin.
+
+To create a production bundle: npm run build. To preview it locally: npm run preview.
+
+**Classroom prototype only:** localStorage and client-side role checks are not production authentication or authorization. Use fictional account information and dummy passwords only. A production system requires server-side authentication, an actual database and real authorization.
+
+The original repository references safety-video.mp4 and reminder.mp3, which were not provided in the repository. They are not part of this assignment and were not reconstructed.
+
+AI assistance: ChatGPT helped convert the interactive admin dashboard to React components and adapt the existing forms to shared browser storage.

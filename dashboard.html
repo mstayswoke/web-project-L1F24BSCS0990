@@ -25,6 +25,7 @@
             <a href="login.html">Login</a>
             <a href="dashboard.html" class="active">Dashboard</a>
             <a href="add-item.html">Add Item</a>
+            <a href="admin-dashboard.html">Admin</a>
             <a href="recover.html">Recover</a>
         </nav>
     </header>
@@ -35,7 +36,7 @@
         <section class="dashboard-header">
             <div>
                 <h2>Owner Dashboard</h2>
-                <p>Manage your registered belongings, QR stickers, and active recovery messages.</p>
+                <p id="owner-welcome">Sample owner dashboard — sign in to view your own account.</p>
             </div>
             <a href="add-item.html" class="add-button">+ Register New Item</a>
         </section>
@@ -43,15 +44,15 @@
         <!-- Summary Overview Cards -->
         <section class="stats-grid">
             <div class="stat-card">
-                <span class="stat-number">03</span>
+                <span class="stat-number" id="item-count">03</span>
                 <span class="stat-label">Registered Items</span>
             </div>
             <div class="stat-card">
-                <span class="stat-number">03</span>
+                <span class="stat-number" id="tag-count">03</span>
                 <span class="stat-label">Active QR Tags</span>
             </div>
             <div class="stat-card highlight">
-                <span class="stat-number">01</span>
+                <span class="stat-number" id="pending-count">01</span>
                 <span class="stat-label">Pending Recovery</span>
             </div>
         </section>
@@ -70,7 +71,7 @@
                             <th>Action</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="belongings">
                         <tr>
                             <td>KeyBack Leather Keychain</td>
                             <td><code>FI-KEY-8821</code></td>
@@ -98,7 +99,7 @@
         </section>
 
         <!-- Recent Recovery Alert Card -->
-        <section class="dashboard-section">
+        <section class="dashboard-section" id="finder-messages">
             <h3>Recent Finder Messages</h3>
             <div class="message-card">
                 <div class="message-header">
@@ -121,5 +122,6 @@
         <p>&copy; 2026 FoundIt. Built to bring belongings back.</p>
     </footer>
 
+    <script type="module" src="./owner-dashboard.js"></script>
 </body>
 </html>

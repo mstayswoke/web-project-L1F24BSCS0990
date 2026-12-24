@@ -70,10 +70,18 @@
 
 ### Assignment requirements
 
-1. Six dummy user accounts, summary statistics, and a table rendered with React's map().
+1. Eight sample accounts, summary statistics and a responsive directory with card and table views.
 2. Newly registered accounts appear alongside dummy accounts. User data lives in localStorage and is shared with the existing login and registration forms.
 3. A monthly registration bar chart and an account access donut chart are rendered from React state using CSS.
-4. The admin can update account names, email addresses, roles (Admin/Owner), and access (Active/Blocked). Search and role/access filters work with React controlled inputs. The admin cannot demote or block their own account.
+4. The admin can update account names, email addresses, phone numbers, locations, roles (Admin/Owner), and access (Active/Blocked). Search and role/access filters work with React controlled inputs. The admin cannot demote or block their own account.
+
+### Admin navigation
+
+After admin login, User Management opens the directory. Select View Profile for details and items, or Edit User to change the contact information and permissions. The directory uses [UserCard](src/UserCard.jsx) with four columns on wide screens. New users have initials until a portrait is available. Their phone and city can be supplied by the admin. The original report location describes the item, not the owner.
+
+Dashboard combines summary cards, charts and user management. Analytics shows the graphs separately. Registered Items lists saved items across accounts. Recovery Reports filters these to Lost, Found or Scan Reported. It does not process live finder messages.
+
+The eight sample portraits come from [Random User](https://randomuser.me/photos) and are stored in src/avatar-1.jpg through src/avatar-8.jpg. The profiles are fictional.
 
 ### React concepts used
 
@@ -93,6 +101,8 @@ npm install
 npm run dev
 ```
 
+In Windows PowerShell, use `npm.cmd install` and `npm.cmd run dev` if PowerShell blocks npm.ps1.
+
 Open the local URL shown in the terminal, then select Login.
 
 - Admin: admin@foundit.test / foundit123
@@ -107,4 +117,4 @@ To create a production bundle: npm run build. To preview it locally: npm run pre
 
 The original repository references safety-video.mp4 and reminder.mp3, which were not provided in the repository. They are not part of this assignment and were not reconstructed.
 
-AI assistance: ChatGPT helped convert the interactive admin dashboard to React components and adapt the existing forms to shared browser storage.
+AI assistance: ChatGPT helped convert the interactive admin dashboard to React components and adapt the existing forms to shared browser storage. It also assisted with the card directory, sidebar, profile editor and build checks.

@@ -1,3 +1,5 @@
+import { getUsers, hashPassword, signIn } from "./data.js";
+
 const loginForm = document.getElementById("login-form");
 const loginEmail = document.getElementById("login-email");
 const loginPassword = document.getElementById("login-password");
@@ -13,7 +15,7 @@ loginPassword.addEventListener("input", function () {
     }
 });
 
-loginForm.addEventListener("submit", function (event) {
+loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const emailValue = loginEmail.value.trim();
@@ -33,10 +35,23 @@ loginForm.addEventListener("submit", function (event) {
         return;
     }
 
+    const user = getUsers().find(user => user.email.toLowerCase() === emailValue.toLowerCase());
+    const validPassword = user && (user.passwordHash ? user.passwordHash === await hashPassword(passwordValue) : user.demo && passwordValue === "foundit123");
+    if (!user || !validPassword) {
+        loginFeedback.textContent = "Incorrect email or password.";
+        loginFeedback.className = "form-feedback error";
+        return;
+    }
+    if (user.access !== "Active") {
+        loginFeedback.textContent = "Your account is blocked. Contact the administrator.";
+        loginFeedback.className = "form-feedback error";
+        return;
+    }
+    signIn(user, loginForm.elements.remember.checked);
     loginFeedback.textContent = "Login verified! Redirecting to dashboard...";
     loginFeedback.className = "form-feedback success";
 
     setTimeout(function () {
-        window.location.href = "dashboard.html";
+        window.location.href = user.role === "Admin" ? "admin-dashboard.html" : "dashboard.html";
     }, 800);
 });

@@ -31,7 +31,7 @@
             <p>Tell us about the item so we can help connect it with its owner.</p>
         </section>
 
-        <form action="#" method="get">
+        <form id="registration-form" action="#" method="get">
 
             <fieldset>
                 <legend>Personal Information</legend>
@@ -143,6 +143,8 @@
 
             </fieldset>
 
+            <p id="reg-feedback" role="status"></p>
+            <p>Classroom demo: enter fictional information only. The photo is not saved.</p>
             <div class="form-buttons">
                 <button type="submit">Submit Report</button>
                 <button type="reset" class="reset-button">Clear Form</button>
@@ -155,5 +157,6 @@
         <p>&copy; 2026 FoundIt. Built to bring belongings back.</p>
     </footer>
 
+    <script type="module" src="./register.js"></script>
 </body>
 </html>

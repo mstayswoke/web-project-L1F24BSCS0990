@@ -1,36 +1,40 @@
+import { getUsers, saveUsers, signIn, hashPassword } from "./data.js";
+
 const form = document.getElementById("registration-form");
-const passwordInput = document.getElementById("password");
 const feedback = document.getElementById("reg-feedback");
-
-// Live feedback while typing the password
-passwordInput.addEventListener("input", function () {
-    if (passwordInput.value.length > 0 && passwordInput.value.length < 8) {
-        feedback.style.display = "block";
-        feedback.style.backgroundColor = "#fbece4";
-        feedback.style.color = "#a84a24";
-        feedback.textContent = "Password must be at least 8 characters long.";
-    } else {
-        feedback.style.display = "none";
-        feedback.textContent = "";
-    }
-});
-
-// Validation on form submission
-form.addEventListener("submit", function (event) {
-    event.preventDefault(); // Stop default reload
-
-    if (passwordInput.value.length < 8) {
-        feedback.style.display = "block";
-        feedback.style.backgroundColor = "#fbece4";
-        feedback.style.color = "#a84a24";
-        feedback.textContent = "Please enter a valid password (at least 8 characters) before submitting.";
-        passwordInput.focus();
+form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    const users = getUsers();
+    const email = form.elements.email.value.trim().toLowerCase();
+    if (users.some(user => user.email.toLowerCase() === email)) {
+        feedback.textContent = "This email is already registered. Please sign in.";
         return;
     }
-
-    // Success message
-    feedback.style.display = "block";
-    feedback.style.backgroundColor = "#e2ece0";
-    feedback.style.color = "#46543d";
-    feedback.textContent = "Success! Form validated via JavaScript.";
+    if (!window.crypto.subtle) {
+        feedback.textContent = "Please run FoundIt using a local web server or HTTPS.";
+        return;
+    }
+    const now = new Date();
+    const joined = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    const user = {
+        id: Date.now(),
+        name: form.elements.fullname.value.trim(),
+        email: email,
+        passwordHash: await hashPassword(form.elements.password.value),
+        role: "Owner",
+        access: "Active",
+        joined: joined,
+        reports: 1,
+        demo: false,
+        items: [{
+            name: form.elements.itemname.value,
+            code: "FI-" + Date.now().toString().slice(-7),
+            category: form.elements.category.selectedOptions[0].textContent,
+            status: form.elements.itemtype.value === "lost" ? "Lost" : "Found"
+        }]
+    };
+    saveUsers([...users, user]);
+    signIn(user);
+    feedback.textContent = "Report saved and account created. Redirecting...";
+    setTimeout(() => location.href = "dashboard.html", 600);
 });
